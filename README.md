@@ -6,7 +6,7 @@ METRO LIFE is an Android online multiplayer city role-play game built with **Uni
 
 ## Project status
 
-The GitHub foundation and first Unity authentication/player-data source files are committed. The Unity project has not yet been generated or compiled, Supabase has not been configured for this repository, and no multiplayer game server has been deployed. Do not treat the current source as a tested release.
+The Unity project scaffold and an offline generated city-block prototype source are now committed. Unity Editor compilation and Android build have not yet been run. Supabase has not been configured for this repository, and no multiplayer game server has been deployed. Do not treat the current source as a tested release.
 
 ## First release scope
 
@@ -48,12 +48,13 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 - Player report submission
 - Connected city gameplay database model for jobs, vehicle catalogue/ownership, smartphone contacts/messages, properties, and presence (migration committed; server integration pending)
 - Global chat REST service and Unity polling panel
+- Offline 3D city-block vertical-slice source with third-person movement, a prototype sedan, touch HUD, phone tabs, and local demo job loop (Unity compile/device test pending)
 - Initial PostgreSQL schema and RLS policies
 - Automatic refresh checks while the app process is running
 
 ## Known limitations before production
 
-- Unity Editor project creation and compilation are still pending.
+- Unity Editor compilation and Android build are still pending; follow Documentation/PROTOTYPE_BUILD.md.
 - Supabase project URL, publishable key, email provider, Google provider, and redirect URLs must be configured.
 - Access/refresh tokens and the PKCE verifier are currently held in memory; secure Android Keystore storage and app-restart session restoration are not implemented.
 - Password recovery email is requested, but the in-app password-reset callback and new-password screen are not implemented.
