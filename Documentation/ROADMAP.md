@@ -19,8 +19,10 @@
 - [ ] Third-person character controller
 - [ ] Touch controls for Android
 - [ ] Camera follow
-- [ ] Basic clay-style placeholder character
-- [ ] Small test environment
+- [ ] Basic clay-style placeholder character with final-model-compatible rig
+- [ ] Character profile and customization data model
+- [ ] Small test environment and first city block
+- [ ] Skippable cinematic intro and main-menu shell
 
 ## Phase 3 — Online foundation
 - [ ] Select and implement dedicated authoritative game server
@@ -37,19 +39,29 @@
 - [ ] Moderation queue and server-side rate limits
 
 ## Phase 5 — City gameplay
-- [ ] First city map
-- [ ] Vehicle ownership and driving
-- [ ] Garage
-- [ ] Jobs and missions
+- [ ] First compact city district with selected interiors
+- [ ] Original high-quality car and motorcycle asset pipeline
+- [ ] Vehicle ownership, driving, garage, repair, and customization
+- [ ] Job framework with server-validated tasks and rewards
+- [ ] First complete job loop (taxi or delivery)
 - [ ] Server-authoritative COIN and GEM economy
+- [ ] In-game smartphone shell and map/navigation app
+- [ ] Contacts, private messages, bank, marketplace, and job apps
 
 ## Phase 6 — Administration and release
 - [ ] Admin roles and protected dashboard
 - [ ] Ban/unban with reason and audit history
 - [ ] Monitoring and backups
-- [ ] Android performance testing
+- [ ] Original audio, ambient city sound, and vehicle feedback
+- [ ] Android Low/Medium/High graphics profiles and device profiling
+- [ ] Accessibility, safe-area, and reduced-motion checks
 - [ ] Closed testing and release preparation
 
 ## Implementation order
 
 Do not build all features at once. First prove the account flow, then a playable offline prototype, then a small online test with two clients. Add economy and moderation only after server authority and permissions are in place.
+
+
+## Expanded game specification
+
+See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the full character, job, vehicle, smartphone, city, economy, multiplayer, moderation, cinematic, audio, and Android quality requirements.
