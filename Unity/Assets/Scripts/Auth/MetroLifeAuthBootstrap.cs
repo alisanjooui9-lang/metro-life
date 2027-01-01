@@ -15,6 +15,7 @@ namespace MetroLife.Auth
         [SerializeField] private MetroLifeAuthConfig authConfig;
         private MetroLifeAuthClient authClient;
         private bool handlingCallback;
+        private bool refreshingSession;
 
         public MetroLifeAuthClient AuthClient => authClient;
         public MetroLifePlayerDataService PlayerData { get; private set; }
@@ -68,12 +69,13 @@ namespace MetroLife.Auth
 
         private async void RefreshIfNeeded()
         {
-            if (authClient == null || !authClient.IsSignedIn)
+            if (refreshingSession || authClient == null || !authClient.IsSignedIn)
                 return;
 
             if (authClient.SessionExpiresAtUtc > DateTime.UtcNow.AddMinutes(2))
                 return;
 
+            refreshingSession = true;
             try
             {
                 await authClient.RefreshSessionAsync();
@@ -82,6 +84,10 @@ namespace MetroLife.Auth
             {
                 Debug.LogWarning("[METRO LIFE] Session refresh failed: " + ex.Message);
                 AuthenticationFailed?.Invoke("نشست ورود نیاز به تمدید دارد. دوباره وارد شو.");
+            }
+            finally
+            {
+                refreshingSession = false;
             }
         }
 
