@@ -12,14 +12,16 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 
 - Email registration and login
 - Google sign-in
-- Player profiles and clay-style characters
-- One initial city map
+- Customizable player profiles and clay-style prototype characters
+- Original compact city districts with selected interiors
 - Multiplayer sessions and player synchronization
-- Public chat and player reports
-- Vehicles and basic driving
-- Jobs and missions
-- Server-authoritative COIN and GEM wallets
-- Web administration panel with moderation tools
+- Public/private chat, player reports, and moderation
+- Original detailed cars and motorcycles, driving, garage, and customization
+- Occupations and server-validated job missions for every character
+- In-game smartphone with map, contacts, messages, bank, marketplace, and job apps
+- Server-authoritative COIN and GEM economy
+- Web administration panel with ban/unban and audit history
+- Cinematic entry, original audio, and scalable Android graphics
 
 ## Technology direction
 
@@ -67,4 +69,4 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 
 ## Setup
 
-Start with [Documentation/AUTH_SETUP.md](Documentation/AUTH_SETUP.md), then review [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md) and [Documentation/ROADMAP.md](Documentation/ROADMAP.md).
+Start with [Documentation/AUTH_SETUP.md](Documentation/AUTH_SETUP.md), then review [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md), [Documentation/GAMEPLAY_SPEC.md](Documentation/GAMEPLAY_SPEC.md), and [Documentation/ROADMAP.md](Documentation/ROADMAP.md).
