@@ -111,7 +111,7 @@ namespace MetroLife.Auth
                 string.IsNullOrWhiteSpace(url))
                 return;
 
-            if (!url.StartsWith(authConfig.RedirectUrl, StringComparison.OrdinalIgnoreCase))
+            if (!IsExpectedRedirect(url, authConfig.RedirectUrl))
                 return;
 
             handlingCallback = true;
@@ -128,6 +128,18 @@ namespace MetroLife.Auth
             {
                 handlingCallback = false;
             }
+        }
+
+        private static bool IsExpectedRedirect(string callbackUrl, string expectedUrl)
+        {
+            if (!Uri.TryCreate(callbackUrl, UriKind.Absolute, out var callback) ||
+                !Uri.TryCreate(expectedUrl, UriKind.Absolute, out var expected))
+                return false;
+
+            return string.Equals(callback.Scheme, expected.Scheme, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(callback.Host, expected.Host, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(callback.AbsolutePath.TrimEnd('/'),
+                    expected.AbsolutePath.TrimEnd('/'), StringComparison.OrdinalIgnoreCase);
         }
 
         public Task<MetroLifeAuthSession> RegisterAsync(
