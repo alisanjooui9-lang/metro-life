@@ -46,6 +46,7 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 - Basic Unity login/register UI controller
 - Authenticated player profile and wallet read service
 - Player report submission
+- Connected city gameplay database model for jobs, vehicle catalogue/ownership, smartphone contacts/messages, properties, and presence (migration committed; server integration pending)
 - Global chat REST service and Unity polling panel
 - Initial PostgreSQL schema and RLS policies
 - Automatic refresh checks while the app process is running
@@ -57,7 +58,7 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 - Access/refresh tokens and the PKCE verifier are currently held in memory; secure Android Keystore storage and app-restart session restoration are not implemented.
 - Password recovery email is requested, but the in-app password-reset callback and new-password screen are not implemented.
 - Auth, player-data, and chat flows have not yet been integration-tested against a live Supabase project.
-- Push-based Realtime chat, private messages, chat rate limiting, vehicle gameplay, jobs, economy mutations, and admin backend are not implemented yet.
+- Push-based Realtime chat, authoritative private-message sending, job progression, vehicle purchases/driving, economy mutations, and admin backend are not implemented yet. Migration 003 provides protected read models, not a live game server.
 
 ## Security principles
 
@@ -69,4 +70,4 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 
 ## Setup
 
-Start with [Documentation/AUTH_SETUP.md](Documentation/AUTH_SETUP.md), then review [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md), [Documentation/GAMEPLAY_SPEC.md](Documentation/GAMEPLAY_SPEC.md), and [Documentation/ROADMAP.md](Documentation/ROADMAP.md).
+Start with [Documentation/AUTH_SETUP.md](Documentation/AUTH_SETUP.md), then review [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md), [Documentation/GAMEPLAY_SPEC.md](Documentation/GAMEPLAY_SPEC.md), [Documentation/CONNECTED_GAMEPLAY.md](Documentation/CONNECTED_GAMEPLAY.md), and [Documentation/ROADMAP.md](Documentation/ROADMAP.md).
