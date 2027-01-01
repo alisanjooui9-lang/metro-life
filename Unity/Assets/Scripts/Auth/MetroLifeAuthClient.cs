@@ -68,7 +68,6 @@ namespace MetroLife.Auth
     internal sealed class RecoveryRequest
     {
         public string email;
-        public string redirect_to;
     }
 
     [Serializable]
@@ -147,13 +146,12 @@ namespace MetroLife.Auth
             if (string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
                 throw new ArgumentException("ایمیل معتبر وارد کنید.");
 
+            var recoveryPath = "/auth/v1/recover?redirect_to="
+                + Uri.EscapeDataString(config.RedirectUrl);
+
             await SendJsonAsync<AuthEmptyResponse>(
-                "/auth/v1/recover",
-                new RecoveryRequest
-                {
-                    email = email.Trim(),
-                    redirect_to = config.RedirectUrl
-                },
+                recoveryPath,
+                new RecoveryRequest { email = email.Trim() },
                 null);
         }
 
