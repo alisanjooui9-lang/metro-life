@@ -90,6 +90,7 @@ namespace MetroLife.Auth
         private string pendingCodeVerifier;
 
         public MetroLifeAuthSession CurrentSession => currentSession;
+        public DateTime SessionExpiresAtUtc { get; private set; }
         public bool IsSignedIn => currentSession != null && currentSession.IsValid;
 
         public event Action<MetroLifeAuthSession> SignedIn;
@@ -187,6 +188,7 @@ namespace MetroLife.Auth
             finally
             {
                 currentSession = null;
+                SessionExpiresAtUtc = DateTime.MinValue;
                 pendingCodeVerifier = null;
                 SignedOut?.Invoke();
             }
@@ -252,6 +254,8 @@ namespace MetroLife.Auth
         private void SetSession(MetroLifeAuthSession session)
         {
             currentSession = session;
+            SessionExpiresAtUtc = DateTime.UtcNow.AddSeconds(
+                Math.Max(60, session.expires_in));
             SignedIn?.Invoke(currentSession);
         }
 
