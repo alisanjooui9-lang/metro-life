@@ -67,7 +67,10 @@ create index if not exists player_bans_player_active_idx
   on public.player_bans(player_id, starts_at desc)
   where revoked_at is null;
 
-create or replace function public.handle_new_auth_user()
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+
+create or replace function private.handle_new_auth_user()
 returns trigger
 language plpgsql
 security definer
@@ -92,12 +95,14 @@ begin
 
   return new;
 end;
-$$;
+$;
+
+revoke all on function private.handle_new_auth_user() from public, anon, authenticated;
 
 drop trigger if exists on_auth_user_created_metro_life on auth.users;
 create trigger on_auth_user_created_metro_life
   after insert on auth.users
-  for each row execute procedure public.handle_new_auth_user();
+  for each row execute procedure private.handle_new_auth_user();
 
 alter table public.profiles enable row level security;
 alter table public.player_wallets enable row level security;
