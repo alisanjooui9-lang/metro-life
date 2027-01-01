@@ -134,3 +134,16 @@ insert into public.job_definitions(id, display_name, description) values
  ('bus_driver','راننده اتوبوس','حمل‌ونقل عمومی'),
  ('shopkeeper','فروشنده','مدیریت فروشگاه')
 on conflict (id) do update set display_name = excluded.display_name, description = excluded.description;
+
+
+-- Explicit Data API privileges; RLS still limits which rows are visible.
+grant select on public.job_definitions, public.player_jobs,
+  public.vehicle_catalog, public.player_vehicles,
+  public.player_phone_contacts, public.phone_messages,
+  public.player_properties, public.player_presence to authenticated;
+revoke insert, update, delete, truncate, references, trigger
+  on public.job_definitions, public.player_jobs,
+  public.vehicle_catalog, public.player_vehicles,
+  public.player_phone_contacts, public.phone_messages,
+  public.player_properties, public.player_presence
+  from anon, authenticated;
