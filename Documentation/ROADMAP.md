@@ -21,6 +21,7 @@
 - [ ] Camera follow
 - [ ] Basic clay-style placeholder character with final-model-compatible rig
 - [ ] Character profile and customization data model
+- [x] Connected database model for jobs, owned vehicles, phone contacts/messages, properties, and player presence (migration committed; backend wiring pending)
 - [ ] Small test environment and first city block
 - [ ] Skippable cinematic intro and main-menu shell
 
@@ -41,11 +42,11 @@
 ## Phase 5 — City gameplay
 - [ ] First compact city district with selected interiors
 - [ ] Original high-quality car and motorcycle asset pipeline
-- [ ] Vehicle ownership, driving, garage, repair, and customization
-- [ ] Job framework with server-validated tasks and rewards
+- [ ] Vehicle ownership, driving, garage, repair, and customization (database read model committed; gameplay API and Unity UI pending)
+- [ ] Job framework with server-validated tasks and rewards (job catalogue/player-job schema committed)
 - [ ] First complete job loop (taxi or delivery)
 - [ ] Server-authoritative COIN and GEM economy
-- [ ] In-game smartphone shell and map/navigation app
+- [ ] In-game smartphone shell and map/navigation app (contacts/messages data model committed)
 - [ ] Contacts, private messages, bank, marketplace, and job apps
 
 ## Phase 6 — Administration and release
