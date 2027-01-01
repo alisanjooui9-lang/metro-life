@@ -79,14 +79,26 @@ as $$
 declare
   chosen_name text;
 begin
-  chosen_name := coalesce(
-    nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''),
-    nullif(split_part(coalesce(new.email, 'player'), '@', 1), ''),
-    'player'
+  chosen_name := left(
+    regexp_replace(
+      coalesce(
+        nullif(trim(new.raw_user_meta_data ->> 'display_name'), ''),
+        nullif(split_part(coalesce(new.email, 'player'), '@', 1), ''),
+        'player'
+      ),
+      '[^[:alnum:]_-]',
+      '',
+      'g'
+    ),
+    20
   );
 
+  if char_length(chosen_name) < 3 then
+    chosen_name := 'player_' || substr(new.id::text, 1, 6);
+  end if;
+
   insert into public.profiles (id, display_name)
-  values (new.id, left(chosen_name, 20))
+  values (new.id, chosen_name)
   on conflict (id) do nothing;
 
   insert into public.player_wallets (player_id)
