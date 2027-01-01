@@ -8,8 +8,8 @@ namespace MetroLife.Auth
     public sealed class MetroLifeAuthConfig : ScriptableObject
     {
         [Header("Supabase project")]
-        [SerializeField] private string projectUrl = "https://YOUR_PROJECT_REF.supabase.co";
-        [SerializeField] private string publishableKey = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+        [SerializeField] private string projectUrl = "https://mwddkefqelnarrmjfmkn.supabase.co";
+        [SerializeField] private string publishableKey = "sb_publishable_nOU9WnfJYioP_ve5uTy2kQ_oGb4WRBt";
 
         [Header("Mobile OAuth")]
         [Tooltip("Must exactly match a Redirect URL allowed in Supabase Auth settings.")]
