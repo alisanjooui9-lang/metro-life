@@ -3,8 +3,8 @@
 ## Phase 0 — Repository foundation
 - [x] Initialize repository documentation
 - [x] Define technology direction and security principles
-- [ ] Create Unity project (URP, Android target)
-- [ ] Add Unity project settings and packages
+- [x] Add Unity project scaffold, pinned editor version, and package manifest (editor import pending)
+- [x] Add generated offline city-block prototype source and scene-builder menu (compile and Android test pending)
 
 ## Phase 1 — Accounts and player data
 - [ ] Configure Supabase project
@@ -16,13 +16,11 @@
 - [x] Add in-process session refresh checks (secure persistent storage pending)
 
 ## Phase 2 — Playable offline prototype
-- [ ] Third-person character controller
-- [ ] Touch controls for Android
-- [ ] Camera follow
-- [ ] Basic clay-style placeholder character with final-model-compatible rig
+- [x] Prototype third-person movement, touch HUD, and camera follow source (device test pending)
+- [x] Basic clay-style placeholder character source (final rig and animations pending)
 - [ ] Character profile and customization data model
 - [x] Connected database model for jobs, owned vehicles, phone contacts/messages, properties, and player presence (migration committed; backend wiring pending)
-- [ ] Small test environment and first city block
+- [x] Procedural placeholder test environment and first city block source (visual review pending)
 - [ ] Skippable cinematic intro and main-menu shell
 
 ## Phase 3 — Online foundation
@@ -66,3 +64,7 @@ Do not build all features at once. First prove the account flow, then a playable
 ## Expanded game specification
 
 See [GAMEPLAY_SPEC.md](GAMEPLAY_SPEC.md) for the full character, job, vehicle, smartphone, city, economy, multiplayer, moderation, cinematic, audio, and Android quality requirements.
+
+
+## Prototype implementation note
+The first offline vertical-slice source is in `Unity/Assets/Scripts/Prototype/MetroLifePrototypeBootstrap.cs`. Use the Unity Editor menu documented in `PROTOTYPE_BUILD.md` to generate the scene. The source commit is not evidence of a successful Unity compile or Android build; those checks remain open.
