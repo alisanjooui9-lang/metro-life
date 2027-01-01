@@ -33,6 +33,9 @@ namespace MetroLife.Auth
     }
 
     [Serializable]
+    internal sealed class AuthEmptyResponse { }
+
+    [Serializable]
     internal sealed class AuthErrorPayload
     {
         public string message;
@@ -143,7 +146,7 @@ namespace MetroLife.Auth
             if (string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
                 throw new ArgumentException("ایمیل معتبر وارد کنید.");
 
-            await SendJsonAsync<object>(
+            await SendJsonAsync<AuthEmptyResponse>(
                 "/auth/v1/recover",
                 new RecoveryRequest
                 {
@@ -171,17 +174,22 @@ namespace MetroLife.Auth
 
         public async Task SignOutAsync()
         {
-            if (currentSession != null &&
-                !string.IsNullOrWhiteSpace(currentSession.access_token))
+            try
             {
-                await SendEmptyAsync(
-                    "/auth/v1/logout",
-                    currentSession.access_token);
+                if (currentSession != null &&
+                    !string.IsNullOrWhiteSpace(currentSession.access_token))
+                {
+                    await SendEmptyAsync(
+                        "/auth/v1/logout",
+                        currentSession.access_token);
+                }
             }
-
-            currentSession = null;
-            pendingCodeVerifier = null;
-            SignedOut?.Invoke();
+            finally
+            {
+                currentSession = null;
+                pendingCodeVerifier = null;
+                SignedOut?.Invoke();
+            }
         }
 
         /// <summary>
