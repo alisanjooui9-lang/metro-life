@@ -44,6 +44,7 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 - Basic Unity login/register UI controller
 - Authenticated player profile and wallet read service
 - Player report submission
+- Global chat REST service and Unity polling panel
 - Initial PostgreSQL schema and RLS policies
 - Automatic refresh checks while the app process is running
 
@@ -53,8 +54,8 @@ The GitHub foundation and first Unity authentication/player-data source files ar
 - Supabase project URL, publishable key, email provider, Google provider, and redirect URLs must be configured.
 - Access/refresh tokens and the PKCE verifier are currently held in memory; secure Android Keystore storage and app-restart session restoration are not implemented.
 - Password recovery email is requested, but the in-app password-reset callback and new-password screen are not implemented.
-- Auth and player-data flows have not yet been integration-tested against a live Supabase project.
-- Dedicated multiplayer server, chat service, vehicle gameplay, jobs, economy mutations, and admin backend are not implemented yet.
+- Auth, player-data, and chat flows have not yet been integration-tested against a live Supabase project.
+- Push-based Realtime chat, private messages, chat rate limiting, vehicle gameplay, jobs, economy mutations, and admin backend are not implemented yet.
 
 ## Security principles
 
