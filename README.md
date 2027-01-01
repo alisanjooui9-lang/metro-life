@@ -46,7 +46,8 @@ The Unity project scaffold and an offline generated city-block prototype source 
 - Basic Unity login/register UI controller
 - Authenticated player profile and wallet read service
 - Player report submission
-- Connected city gameplay database model for jobs, vehicle catalogue/ownership, smartphone contacts/messages, properties, and presence (migration committed; server integration pending)
+- Authenticated read service for active jobs, vehicle catalogue, player-owned vehicles, and phone inbox (requires configured Supabase + applied migrations)
+- Migration 004 seeds a starter vehicle catalogue and initializes job/presence rows for profiles
 - Global chat REST service and Unity polling panel
 - Offline 3D city-block vertical-slice source with third-person movement, a prototype sedan, touch HUD, phone tabs, and local demo job loop (Unity compile/device test pending)
 - Initial PostgreSQL schema and RLS policies
@@ -58,7 +59,8 @@ The Unity project scaffold and an offline generated city-block prototype source 
 - Supabase project URL, publishable key, email provider, Google provider, and redirect URLs must be configured.
 - Access/refresh tokens and the PKCE verifier are currently held in memory; secure Android Keystore storage and app-restart session restoration are not implemented.
 - Password recovery email is requested, but the in-app password-reset callback and new-password screen are not implemented.
-- Auth, player-data, and chat flows have not yet been integration-tested against a live Supabase project.
+- Auth, player-data, chat, and city-data flows have not yet been integration-tested against a live Supabase project.
+- The new city-data client is read-only; there is no trusted gameplay API for job hiring/completion, purchases, private-message sending, or live player movement.
 - Push-based Realtime chat, authoritative private-message sending, job progression, vehicle purchases/driving, economy mutations, and admin backend are not implemented yet. Migration 003 provides protected read models, not a live game server.
 
 ## Security principles
@@ -71,4 +73,4 @@ The Unity project scaffold and an offline generated city-block prototype source 
 
 ## Setup
 
-Start with [Documentation/AUTH_SETUP.md](Documentation/AUTH_SETUP.md), then review [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md), [Documentation/GAMEPLAY_SPEC.md](Documentation/GAMEPLAY_SPEC.md), [Documentation/CONNECTED_GAMEPLAY.md](Documentation/CONNECTED_GAMEPLAY.md), and [Documentation/ROADMAP.md](Documentation/ROADMAP.md).
+Start with [Documentation/AUTH_SETUP.md](Documentation/AUTH_SETUP.md), then apply migrations 001–004 in order and follow [Documentation/CITY_DATA_CONNECTION.md](Documentation/CITY_DATA_CONNECTION.md). Then review [Documentation/ARCHITECTURE.md](Documentation/ARCHITECTURE.md), [Documentation/GAMEPLAY_SPEC.md](Documentation/GAMEPLAY_SPEC.md), [Documentation/CONNECTED_GAMEPLAY.md](Documentation/CONNECTED_GAMEPLAY.md), and [Documentation/ROADMAP.md](Documentation/ROADMAP.md).
