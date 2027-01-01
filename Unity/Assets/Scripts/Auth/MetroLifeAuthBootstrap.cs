@@ -70,8 +70,7 @@ namespace MetroLife.Auth
             handlingCallback = true;
             try
             {
-                var session = await authClient.CompleteGoogleSignInAsync(url);
-                AuthenticationCompleted?.Invoke(session);
+                await authClient.CompleteGoogleSignInAsync(url);
             }
             catch (Exception ex)
             {
