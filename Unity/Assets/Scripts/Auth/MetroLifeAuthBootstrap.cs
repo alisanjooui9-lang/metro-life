@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using System.Collections;
 using UnityEngine;
 
 namespace MetroLife.Auth
@@ -16,6 +17,7 @@ namespace MetroLife.Auth
         private bool handlingCallback;
 
         public MetroLifeAuthClient AuthClient => authClient;
+        public MetroLifePlayerDataService PlayerData { get; private set; }
 
         public event Action<MetroLifeAuthSession> AuthenticationCompleted;
         public event Action<string> AuthenticationFailed;
@@ -39,11 +41,48 @@ namespace MetroLife.Auth
             }
 
             authClient = new MetroLifeAuthClient(authConfig);
+            PlayerData = new MetroLifePlayerDataService(authConfig, authClient);
             authClient.SignedIn += HandleSignedIn;
+            StartCoroutine(SessionRefreshLoop());
             Application.deepLinkActivated += HandleDeepLink;
 
             if (!string.IsNullOrEmpty(Application.absoluteURL))
                 HandleDeepLink(Application.absoluteURL);
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (hasFocus)
+                RefreshIfNeeded();
+        }
+
+        private IEnumerator SessionRefreshLoop()
+        {
+            var wait = new WaitForSecondsRealtime(30f);
+            while (true)
+            {
+                yield return wait;
+                RefreshIfNeeded();
+            }
+        }
+
+        private async void RefreshIfNeeded()
+        {
+            if (authClient == null || !authClient.IsSignedIn)
+                return;
+
+            if (authClient.SessionExpiresAtUtc > DateTime.UtcNow.AddMinutes(2))
+                return;
+
+            try
+            {
+                await authClient.RefreshSessionAsync();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("[METRO LIFE] Session refresh failed: " + ex.Message);
+                AuthenticationFailed?.Invoke("نشست ورود نیاز به تمدید دارد. دوباره وارد شو.");
+            }
         }
 
         private void OnDestroy()
