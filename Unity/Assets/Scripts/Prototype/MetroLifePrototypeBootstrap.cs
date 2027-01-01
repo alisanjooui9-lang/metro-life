@@ -165,6 +165,7 @@ namespace MetroLife.Prototype
                 wheel.transform.localRotation=Quaternion.Euler(0,0,90);
                 wheel.transform.localScale=new Vector3(.38f,.18f,.38f);
                 SetColor(wheel,new Color(.035f,.04f,.05f));
+                Destroy(wheel.GetComponent<Collider>());
             }
             vehicleBody=vehicleRoot.AddComponent<Rigidbody>();
             vehicleBody.mass=1250f; vehicleBody.drag=.65f; vehicleBody.angularDrag=2.5f;
@@ -186,8 +187,8 @@ namespace MetroLife.Prototype
 
         private void MovePlayer()
         {
-            float h=Input.GetAxisRaw("Horizontal");
-            float v=Input.GetAxisRaw("Vertical");
+            float h=Mathf.Clamp(Input.GetAxisRaw("Horizontal")+touchHorizontal,-1f,1f);
+            float v=Mathf.Clamp(Input.GetAxisRaw("Vertical")+touchVertical,-1f,1f);
             Vector3 input=new Vector3(h,0,v);
             if(input.sqrMagnitude>1) input.Normalize();
             Vector3 forward=Vector3.ProjectOnPlane(gameCamera.transform.forward,Vector3.up).normalized;
@@ -202,8 +203,8 @@ namespace MetroLife.Prototype
 
         private void DriveVehicle()
         {
-            float throttle=Input.GetAxisRaw("Vertical");
-            float steer=Input.GetAxisRaw("Horizontal");
+            float throttle=Mathf.Clamp(Input.GetAxisRaw("Vertical")+touchVertical,-1f,1f);
+            float steer=Mathf.Clamp(Input.GetAxisRaw("Horizontal")+touchHorizontal,-1f,1f);
             vehicleBody.AddForce(vehicleRoot.transform.forward*throttle*7800f,ForceMode.Force);
             float turn=Mathf.Clamp(vehicleBody.velocity.magnitude/5f,0,1);
             vehicleRoot.transform.Rotate(0,steer*75f*turn*Time.deltaTime,0);
@@ -269,6 +270,8 @@ namespace MetroLife.Prototype
 
         private void OnGUI()
         {
+            touchHorizontal=0f;
+            touchVertical=0f;
             float scale=Mathf.Clamp(Screen.width/900f,.72f,1.25f);
             GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
             float w=Screen.width/scale, h=Screen.height/scale;
