@@ -20,6 +20,7 @@ namespace MetroLife.Auth
         public MetroLifeAuthClient AuthClient => authClient;
         public MetroLifePlayerDataService PlayerData { get; private set; }
         public MetroLifeChatService Chat { get; private set; }
+        public MetroLifeCityDataService CityData { get; private set; }
 
         public event Action<MetroLifeAuthSession> AuthenticationCompleted;
         public event Action<string> AuthenticationFailed;
@@ -45,6 +46,7 @@ namespace MetroLife.Auth
             authClient = new MetroLifeAuthClient(authConfig);
             PlayerData = new MetroLifePlayerDataService(authConfig, authClient);
             Chat = new MetroLifeChatService(authConfig, authClient);
+            CityData = new MetroLifeCityDataService(authConfig, authClient);
             authClient.SignedIn += HandleSignedIn;
             StartCoroutine(SessionRefreshLoop());
             Application.deepLinkActivated += HandleDeepLink;
