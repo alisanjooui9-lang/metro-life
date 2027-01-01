@@ -69,7 +69,8 @@ namespace MetroLife.Auth
 
         private async void RefreshMessages()
         {
-            if (loading || bootstrap == null || bootstrap.Chat == null)
+            if (loading || bootstrap == null || bootstrap.Chat == null ||
+                bootstrap.AuthClient == null || !bootstrap.AuthClient.IsSignedIn)
                 return;
 
             loading = true;
